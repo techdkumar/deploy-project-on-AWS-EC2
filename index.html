@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deploy Project on AWS EC2</title>
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --card: #ffffff;
+      --text: #222;
+      --muted: #666;
+      --accent: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, sans-serif;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, var(--accent), #22c55e);
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    header p { font-size: 1rem; color: #dcfce7; }
+    main {
+      flex: 1;
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h2 { margin-bottom: 16px; color: var(--accent); }
+    ol { list-style: decimal inside; }
+    li { margin-bottom: 16px; line-height: 1.6; }
+    code {
+      background: #dcfce7;
+      padding: 3px 6px;
+      border-radius: 6px;
+      font-size: 0.95em;
+      display: inline-block;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.4rem; }
+      .card { padding: 16px; }
+      li { font-size: 0.95rem; }
+    }
+	
+	.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.nav-links li a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile Menu */
+@media (max-width: 600px) {
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 12px;
+    text-align: center;
+  }
+}
+main {
+  flex: 1;
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px 40px; /* added bottom padding */
+}
+
+  </style>
+</head>
+<body>
+ <header>
+  <nav class="navbar">
+    <h1>Deploy Project on AWS EC2</h1>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#steps">Steps</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <p>Generalized step-by-step guide</p>
+</header>
+
+
+  <main>
+    <section class="card">
+      <h2>Steps</h2>
+      <ol>
+        <li>Log in to your <strong>AWS Management Console</strong> and go to <em>EC2</em>.</li>
+        <li>Click <strong>Launch Instance</strong> → Choose an OS (Amazon Linux 2 / Ubuntu) → Select a free tier <code>t2.micro</code> instance or larger depending on your project.</li>
+        <li>Create/Select a <strong>Key Pair</strong> (download the <code>.pem</code> file for SSH).</li>
+        <li>Configure <strong>Security Groups</strong> to allow required ports:<br>
+          - <code>22</code> for SSH<br>
+          - <code>80</code> for HTTP<br>
+          - <code>443</code> for HTTPS<br>
+          - Any custom port your app uses (e.g. <code>3000</code>, <code>8080</code>)
+        </li>
+        <li>Launch the instance and note the <strong>Public IPv4 address</strong>.</li>
+        <li>Open terminal and connect:<br>
+          <code>ssh -i your-key.pem ec2-user@your-ec2-public-ip</code>
+        </li>
+        <li>Install required software based on project type:<br>
+          - For static HTML: Apache/Nginx<br>
+          - For PHP/Laravel: Apache/Nginx + PHP + MySQL<br>
+          - For Node.js: Node.js + npm/pm2<br>
+          - For Python/Django/Flask: Python + Gunicorn + Nginx
+        </li>
+        <li>Transfer your project files using <code>scp</code> or Git clone:<br>
+          <code>scp -i your-key.pem -r ./myproject ec2-user@your-ec2-public-ip:/var/www/html/</code>
+        </li>
+        <li>Configure your web server (Apache/Nginx) to serve your project from the correct folder (e.g. <code>/var/www/html/</code>).</li>
+        <li>Start and enable your service:<br>
+          <code>sudo systemctl start httpd</code> (Apache)<br>
+          <code>sudo systemctl enable httpd</code><br>
+          or for Nginx:<br>
+          <code>sudo systemctl start nginx</code><br>
+          <code>sudo systemctl enable nginx</code>
+        </li>
+        <li>Open a browser and visit:<br>
+          <code>http://your-ec2-public-ip</code><br>
+           Your project should now be live!
+        </li>
+      </ol>
+    </section>
+		  <footer>
+		&copy; 2025 AWS EC2 Deployment Guide. Works for static sites and dynamic projects. 
+	  </footer>
+  </main>
+</body>
+</html>
